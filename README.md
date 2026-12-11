@@ -25,6 +25,13 @@ The dev server defaults to <http://localhost:5173>. The CV themes live in `src/d
 - `npm run preview` – serve the production build locally
 - `npm run lint` – run ESLint using the Vite config
 
+### Deploying to Firebase Hosting
+
+The app is a static site: `npm run build` writes it to `dist/`, and `firebase.json` serves that folder, with every route falling back to `index.html`.
+
+- **Automatic:** GitHub Actions deploys to the live site on every push to `main` (`.github/workflows/firebase-hosting-merge.yml`) and posts a preview URL on each pull request (`firebase-hosting-pull-request.yml`). Both need a `FIREBASE_SERVICE_ACCOUNT` repository secret, and the Firebase project ID set in `.firebaserc`.
+- **Manual:** `npm run build && npx firebase-tools deploy --only hosting`
+
 ### Project Structure
 
 ```
